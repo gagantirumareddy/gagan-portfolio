@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #080a09;
+  --bg-secondary: #101410;
+  --accent-neon: #b7ff4a;
+  --text-primary: #f5f5f0;
+  --text-muted: #858b83;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+}
+
+/* Subtle engineering PCB grid overlay */
+.bg-circuit-grid {
+  background-image:
+    linear-gradient(to right, rgba(183, 255, 74, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(183, 255, 74, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-circuit-dots {
+  background-image: radial-gradient(rgba(183, 255, 74, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Glassmorphism surfaces */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(16, 20, 16, 0.82) 0%,
+    rgba(8, 10, 9, 0.72) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(245, 245, 240, 0.08);
+}
+
+.glass-panel-neon {
+  background: linear-gradient(
+    145deg,
+    rgba(16, 20, 16, 0.88) 0%,
+    rgba(8, 10, 9, 0.8) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(183, 255, 74, 0.22);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080a09;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1b221c;
+  border-radius: 9999px;
+  border: 2px solid #080a09;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b7ff4a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
