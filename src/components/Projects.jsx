@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  ArrowUpRight,
   Cpu,
-  ExternalLink,
   Eye,
   Github,
   Layers,
@@ -114,6 +114,28 @@ function ProjectVisual({ project, tall = false }) {
   );
 }
 
+function LiveWebsiteButton({ url, title, size = 'sm' }) {
+  if (!url) return null;
+
+  const sizeClasses =
+    size === 'md'
+      ? 'px-4 py-2 text-xs gap-2'
+      : 'px-3 py-1.5 text-[11px] gap-1.5';
+
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Open ${title} live website in a new tab`}
+      className={`group/live inline-flex items-center rounded-full bg-[#B7FF4A] font-display font-bold tracking-wide text-[#080A09] shadow-neon transition-all duration-200 hover:-translate-y-0.5 hover:shadow-neon-strong ${sizeClasses}`}
+    >
+      <span>LIVE WEBSITE</span>
+      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/live:translate-x-0.5 group-hover/live:-translate-y-0.5" />
+    </a>
+  );
+}
+
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState('All Projects');
   const [selectedProject, setSelectedProject] = useState(null);
@@ -219,27 +241,17 @@ export default function Projects() {
                     <span>View Details</span>
                   </button>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center justify-end gap-2">
+                    <LiveWebsiteButton url={project.liveUrl} title={project.title} />
                     {project.githubUrl && (
                       <a
                         href={project.githubUrl}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         aria-label={`${project.title} GitHub`}
                         className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#080A09] text-[#858B83] transition-colors hover:border-[#B7FF4A]/40 hover:text-[#B7FF4A]"
                       >
                         <Github className="h-4 w-4" />
-                      </a>
-                    )}
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`${project.title} Live Demo`}
-                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#080A09] text-[#858B83] transition-colors hover:border-[#B7FF4A]/40 hover:text-[#B7FF4A]"
-                      >
-                        <ExternalLink className="h-4 w-4" />
                       </a>
                     )}
                   </div>
@@ -363,24 +375,18 @@ export default function Projects() {
                   <a
                     href={selectedProject.githubUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-xl border border-[#B7FF4A]/40 bg-[#B7FF4A]/10 px-4 py-2 font-mono text-xs font-medium text-[#B7FF4A] transition-colors hover:bg-[#B7FF4A] hover:text-[#080A09]"
                   >
                     <Github className="h-4 w-4" />
                     <span>View GitHub Profile</span>
                   </a>
                 )}
-                {selectedProject.liveUrl && (
-                  <a
-                    href={selectedProject.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#B7FF4A] px-4 py-2 font-mono text-xs font-bold text-[#080A09]"
-                  >
-                    <ExternalLink className="h-4 w-4" />
-                    <span>Live Demo</span>
-                  </a>
-                )}
+                <LiveWebsiteButton
+                  url={selectedProject.liveUrl}
+                  title={selectedProject.title}
+                  size="md"
+                />
               </div>
             </motion.div>
           </motion.div>

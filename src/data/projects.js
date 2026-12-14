@@ -127,7 +127,7 @@ export const PROJECTS = [
       blueprintCode: 'WEB-APP-04 // CAMPUS PORTAL',
     },
     githubUrl: 'https://github.com/gagantirumareddy',
-    liveUrl: null,
+    liveUrl: 'https://campus-hire-nine.vercel.app/',
   },
   {
     id: 'eswar-doors-aluminium',
@@ -151,7 +151,7 @@ export const PROJECTS = [
       blueprintCode: 'WEB-BIZ-05 // REACT + VITE',
     },
     githubUrl: 'https://github.com/gagantirumareddy',
-    liveUrl: null,
+    liveUrl: 'https://eswar-doors-website-git-main-gagantirumareddy-s-projects.vercel.app/',
   },
   {
     id: 'expandable-bike-safety-rod',
@@ -208,6 +208,6 @@ export const PROJECTS = [
       blueprintCode: 'WEB-3D-07 // REACT + THREE.JS',
     },
     githubUrl: 'https://github.com/gagantirumareddy',
-    liveUrl: null,
+    liveUrl: 'https://gagan-portfolio-8xwx.vercel.app/',
   },
 ];
