@@ -6,7 +6,7 @@ Welcome to my personal portfolio repository! I'm an Electronics and Communicatio
 
 This portfolio showcases my engineering journey, technical skills, projects, achievements and experience through an immersive, interactive web experience.
 
-🌐 **Live Portfolio:** [Add your deployed website URL here]
+🌐 **Live Portfolio: (https://gagan-portfolio-8xwx.vercel.app/)
 
 ---
 
